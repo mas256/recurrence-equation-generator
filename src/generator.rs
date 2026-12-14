@@ -526,7 +526,7 @@ pub fn replay(recipe: &Recipe) -> Result<GeneratedProblem, String> {
         .steps
         .iter()
         .map(|step| SolutionStep {
-            text: step.text.clone(),
+            text: crate::brackets::nest_text(&step.text),
             latex: step.equation.as_ref().map(Equation::latex),
             reason: step.reason.clone(),
         })
@@ -542,7 +542,7 @@ pub fn replay(recipe: &Recipe) -> Result<GeneratedProblem, String> {
         recipe: recipe.clone(),
         problem,
         classification,
-        hint: derivation.hint.clone(),
+        hint: crate::brackets::nest_text(&derivation.hint),
         derivation,
         statement_latex,
         solution,
@@ -1724,10 +1724,7 @@ mod tests {
             .unwrap(),
         )
         .unwrap();
-        assert_eq!(
-            arithmetic.problem.general_term.latex(),
-            "a_{n}=2\\,\\left(n-1\\right)+1"
-        );
+        assert_eq!(arithmetic.problem.general_term.latex(), "a_{n}=2(n-1)+1");
         let weighted = replay(
             &build_recipe(
                 "weighted_sum",
@@ -1745,9 +1742,7 @@ mod tests {
             .problem
             .recurrence
             .latex()
-            .starts_with("a_{n+1}=\\left(n+1\\right)\\,\\left("));
-        assert!(weighted
-            .statement_latex
-            .contains("\\left(n+1\\right)\\,\\left("));
+            .starts_with("a_{n+1}=(n+1)\\left(6\\,\\frac{a_{n}}{n}"));
+        assert!(weighted.statement_latex.contains("(n+1)\\left("));
     }
 }

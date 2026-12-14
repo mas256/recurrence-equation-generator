@@ -6,7 +6,7 @@ use crate::generator::{
 use crate::math::{Equation, Expr, NatExpr, Rational};
 use num_bigint::BigInt;
 use num_traits::Signed;
-use num_traits::{ToPrimitive, Zero};
+use num_traits::{One, ToPrimitive, Zero};
 use rand::Rng;
 use rand_chacha::ChaCha8Rng;
 use serde_json::{json, Value};
@@ -704,6 +704,44 @@ fn step(text: &str, equation: Option<Equation>, reason: &str) -> DerivationStep 
         conditions: vec![],
     }
 }
+/// (q^(n−1)−1)/(q−1) in running text, without dividing by 1.
+fn geometric_sum_text(q: u32) -> String {
+    if q == 2 {
+        "2^(n−1)−1".into()
+    } else {
+        format!("({q}^(n−1)−1)/{}", q - 1)
+    }
+}
+/// b_n=e·q^(n−1)+d(q^(n−1)−1)/(q−1), the solution of b_(n+1)=q b_n+d with b_1=e.
+fn logarithm_solution_text(q: u32, d: u32, e: u32) -> String {
+    let power = format!("{q}^(n−1)");
+    let first = match e {
+        0 => String::new(),
+        1 => power.clone(),
+        _ => format!("{e}·{power}"),
+    };
+    let k = Rational::fraction(i64::from(d), i64::from(q) - 1);
+    let sum = if k.is_zero() {
+        String::new()
+    } else if k.is_one() {
+        format!("{power}−1")
+    } else if k.0.is_integer() {
+        format!("{k}({power}−1)")
+    } else {
+        let numerator = k.0.numer();
+        if numerator.is_one() {
+            format!("({power}−1)/{}", k.0.denom())
+        } else {
+            format!("{numerator}({power}−1)/{}", k.0.denom())
+        }
+    };
+    match (first.is_empty(), sum.is_empty()) {
+        (true, true) => "0".into(),
+        (true, false) => sum,
+        (false, true) => first,
+        (false, false) => format!("{first}+{sum}"),
+    }
+}
 fn solution(_problem: &ProblemIR, route: &Route, alternate: bool) -> Result<DerivationIR, String> {
     let mut auxiliaries = vec![];
     let mut steps = vec![];
@@ -739,11 +777,15 @@ fn solution(_problem: &ProblemIR, route: &Route, alternate: bool) -> Result<Deri
                 } else if p.is_zero() && r.is_one() {
                     format!("a_1={first}。右辺は一定なので、n≥2ではa_n={c}。")
                 } else if p.is_zero() {
-                    format!("a_1={first}。n≥2では、元の式を一つずらしてa_n={c}·({r})^(n−2)。")
+                    format!(
+                        "a_1={first}。n≥2では、元の式を一つずらしてa_n={}。",
+                        crate::brackets::text_times_power(&c.to_string(), r, "n−2")
+                    )
                 } else {
                     format!(
-                        "a_1={first}、a_2={}。n≥2ではa_n=a_2·({p})^(n−2)。",
-                        p.mul(first).add(c)
+                        "a_1={first}、a_2={}。n≥2ではa_n={}。",
+                        p.mul(first).add(c),
+                        crate::brackets::text_times_power("a_2", p, "n−2")
                     )
                 };
                 steps.push(step(&explicit, None, "初期条件と元の漸化式"));
@@ -942,7 +984,14 @@ fn solution(_problem: &ProblemIR, route: &Route, alternate: bool) -> Result<Deri
                     "正値の帰納法",
                 ));
                 steps.push(step(&format!("x_(n+1)=C x_n^{q}を反復するとx_n=x_1^({q}^(n−1)) C^(1+{q}+⋯+{q}^(n−2))。n=1では空和0。"),None,"繰り返し代入と自然数乗の法則"));
-                steps.push(step(&format!("C={base}^{d}、x_1={base}^{e}を代入し、有限等比級数を({q}^(n−1)−1)/({q}−1)でまとめる。"),None,"q≥2でq−1≠0"));
+                steps.push(step(
+                    &format!(
+                        "C={base}^{d}、x_1={base}^{e}を代入し、有限等比級数を{}でまとめる。",
+                        geometric_sum_text(*q)
+                    ),
+                    None,
+                    "q≥2でq−1≠0",
+                ));
             } else {
                 hint = "a_n−hの正値を確認して対数をとる。";
                 method = if shift.is_zero() {
@@ -988,7 +1037,15 @@ fn solution(_problem: &ProblemIR, route: &Route, alternate: bool) -> Result<Deri
                     Some(recurrence),
                     "正の真数に対する対数法則",
                 ));
-                steps.push(step(&format!("不動点は−{d}/({q}−1)。これを引いて等比数列を解くとb_n={e}·{q}^(n−1)+{d}({q}^(n−1)−1)/({q}−1)。"),None,"q≥2の一次型"));
+                steps.push(step(
+                    &format!(
+                        "不動点は{}。これを引いて等比数列を解くとb_n={}。",
+                        Rational::fraction(-i64::from(*d), i64::from(*q) - 1),
+                        logarithm_solution_text(*q, *d, *e)
+                    ),
+                    None,
+                    "q≥2の一次型",
+                ));
             }
         }
     }

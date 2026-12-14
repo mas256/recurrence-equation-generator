@@ -1,5 +1,6 @@
 #[cfg(all(feature = "native", not(target_arch = "wasm32")))]
 pub mod bank;
+pub(crate) mod brackets;
 #[cfg(feature = "browser")]
 pub mod browser;
 pub mod coverage;

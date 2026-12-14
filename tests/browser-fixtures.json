@@ -44,7 +44,7 @@
       "index_start": 1
     },
     "statement_latex": "\\begin{gathered}a_{n+1}=a_{n}+1\\quad(n\\ge1)\\\\a_{1}=3\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=n-1+3\\end{gathered}\\quad(n\\ge1)",
+    "answer_latex": "\\begin{gathered}a_{n}=n+2\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 1,
       "score": 3,
@@ -176,7 +176,7 @@
       "index_start": 1
     },
     "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{n+1}{n}\\,a_{n}\\quad(n\\ge1)\\\\a_{1}=3\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=3\\,n\\end{gathered}\\quad(n\\ge1)",
+    "answer_latex": "\\begin{gathered}a_{n}=3n\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 2,
       "score": 6,
@@ -250,8 +250,8 @@
       "output": "b1",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}a_{n+1}=4\\,n\\,a_{n}\\quad(n\\ge1)\\\\a_{1}=3\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=3\\cdot 4^{n-1}\\,\\left(n-1\\right)!\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}a_{n+1}=4n\\,a_{n}\\quad(n\\ge1)\\\\a_{1}=3\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=3\\cdot 4^{n-1}(n-1)!\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 2,
       "score": 6,
@@ -422,7 +422,7 @@
       "index_start": 1
     },
     "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{a_{n}}{a_{n}+1}\\quad(n\\ge1)\\\\a_{1}=3\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=\\frac{3}{3\\,\\left(n-1\\right)+1}\\end{gathered}\\quad(n\\ge1)",
+    "answer_latex": "\\begin{gathered}a_{n}=\\frac{3}{3(n-1)+1}\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 4,
       "score": 14,
@@ -521,8 +521,8 @@
       "output": "b3",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}a_{n+1}=\\left(n+1\\right)\\,\\left(8\\,\\frac{a_{n}}{n}-3\\,\\sum_{k=1}^{n}\\frac{a_{k}}{k}\\right)\\quad(n\\ge1)\\\\a_{1}=1\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=n\\,\\left(\\frac{3}{2}\\cdot 4^{n-1}-\\frac{1}{2}\\cdot 2^{n-1}\\right)\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}a_{n+1}=(n+1)\\left(8\\,\\frac{a_{n}}{n}-3\\,\\sum_{k=1}^{n}\\frac{a_{k}}{k}\\right)\\quad(n\\ge1)\\\\a_{1}=1\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=n\\left(\\frac{3}{2}\\cdot 4^{n-1}-\\frac{1}{2}\\cdot 2^{n-1}\\right)\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 5,
       "score": 20,
@@ -691,8 +691,8 @@
       "output": "b2",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{\\left(n+1\\right)^{2}}{n^{2}}\\,a_{n}+3\\,\\left(\\frac{\\left(n+1\\right)^{2}}{n^{2}}-1\\right)\\quad(n\\ge1)\\\\a_{1}=6\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=9\\,n^{2}-3\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{(n+1)^{2}}{n^{2}}\\,a_{n}+3\\left\\{\\frac{(n+1)^{2}}{n^{2}}-1\\right\\}\\quad(n\\ge1)\\\\a_{1}=6\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=9n^{2}-3\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 3,
       "score": 10,
@@ -782,8 +782,8 @@
       "output": "b2",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{2\\,n+1}{2\\,\\left(n+1\\right)+1}\\,a_{n}+3\\,\\left(\\frac{2\\,n+1}{2\\,\\left(n+1\\right)+1}-1\\right)\\quad(n\\ge1)\\\\a_{1}=0\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=9\\,\\frac{1}{2\\,n+1}-3\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{2n+1}{2(n+1)+1}\\,a_{n}+3\\left\\{\\frac{2n+1}{2(n+1)+1}-1\\right\\}\\quad(n\\ge1)\\\\a_{1}=0\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=9\\,\\frac{1}{2n+1}-3\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 4,
       "score": 14,
@@ -873,7 +873,7 @@
       "output": "b2",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{n^{2}}{\\left(n+1\\right)^{2}}\\,a_{n}+\\frac{n^{2}}{\\left(n+1\\right)^{2}}-1\\quad(n\\ge1)\\\\a_{1}=4\\end{gathered}",
+    "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{n^{2}}{(n+1)^{2}}\\,a_{n}+\\frac{n^{2}}{(n+1)^{2}}-1\\quad(n\\ge1)\\\\a_{1}=4\\end{gathered}",
     "answer_latex": "\\begin{gathered}a_{n}=5\\,\\frac{1}{n^{2}}-1\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 3,
@@ -964,8 +964,8 @@
       "output": "b2",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{\\left(n+1\\right)\\,\\left(n+1+2\\right)}{n\\,\\left(n+2\\right)}\\,a_{n}+\\frac{\\left(n+1\\right)\\,\\left(n+1+2\\right)}{n\\,\\left(n+2\\right)}-1\\quad(n\\ge1)\\\\a_{1}=14\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=5\\,n\\,\\left(n+2\\right)-1\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{(n+1)(n+3)}{n(n+2)}\\,a_{n}+\\frac{(n+1)(n+3)}{n(n+2)}-1\\quad(n\\ge1)\\\\a_{1}=14\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=5n(n+2)-1\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 4,
       "score": 14,
@@ -1055,8 +1055,8 @@
       "output": "b2",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{2\\,\\left(n+1\\right)+1}{2\\,n+1}\\,a_{n}+3\\,\\left(\\frac{2\\,\\left(n+1\\right)+1}{2\\,n+1}-1\\right)\\quad(n\\ge1)\\\\a_{1}=24\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=9\\,\\left(2\\,n+1\\right)-3\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{2(n+1)+1}{2n+1}\\,a_{n}+3\\left\\{\\frac{2(n+1)+1}{2n+1}-1\\right\\}\\quad(n\\ge1)\\\\a_{1}=24\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=9(2n+1)-3\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 4,
       "score": 14,
@@ -1147,7 +1147,7 @@
       "index_start": 1
     },
     "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{n+1}{n}\\,a_{n}+\\frac{n+1}{n}-1\\quad(n\\ge1)\\\\a_{1}=3\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=4\\,n-1\\end{gathered}\\quad(n\\ge1)",
+    "answer_latex": "\\begin{gathered}a_{n}=4n-1\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 3,
       "score": 10,
@@ -1237,8 +1237,8 @@
       "output": "b2",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{n+1+1}{n+1}\\,a_{n}+\\frac{n+1+1}{n+1}-1\\quad(n\\ge1)\\\\a_{1}=7\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=4\\,\\left(n+1\\right)-1\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{n+2}{n+1}\\,a_{n}+\\frac{n+2}{n+1}-1\\quad(n\\ge1)\\\\a_{1}=7\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=4(n+1)-1\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 4,
       "score": 14,
@@ -1328,8 +1328,8 @@
       "output": "b2",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{n\\,\\left(n+1\\right)}{\\left(n+1\\right)\\,\\left(n+1+1\\right)}\\,a_{n}+2\\,\\left(\\frac{n\\,\\left(n+1\\right)}{\\left(n+1\\right)\\,\\left(n+1+1\\right)}-1\\right)\\quad(n\\ge1)\\\\a_{1}=1\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=6\\,\\frac{1}{n\\,\\left(n+1\\right)}-2\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{n(n+1)}{(n+1)(n+2)}\\,a_{n}+2\\left\\{\\frac{n(n+1)}{(n+1)(n+2)}-1\\right\\}\\quad(n\\ge1)\\\\a_{1}=1\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=6\\,\\frac{1}{n(n+1)}-2\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 4,
       "score": 14,
@@ -1419,7 +1419,7 @@
       "output": "b2",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{n}{n+1}\\,a_{n}+2\\,\\left(\\frac{n}{n+1}-1\\right)\\quad(n\\ge1)\\\\a_{1}=4\\end{gathered}",
+    "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{n}{n+1}\\,a_{n}+2\\left(\\frac{n}{n+1}-1\\right)\\quad(n\\ge1)\\\\a_{1}=4\\end{gathered}",
     "answer_latex": "\\begin{gathered}a_{n}=6\\,\\frac{1}{n}-2\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 4,
@@ -1510,8 +1510,8 @@
       "output": "b2",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{\\left(n+1\\right)\\,\\left(n+1+1\\right)}{n\\,\\left(n+1\\right)}\\,a_{n}+3\\,\\left(\\frac{\\left(n+1\\right)\\,\\left(n+1+1\\right)}{n\\,\\left(n+1\\right)}-1\\right)\\quad(n\\ge1)\\\\a_{1}=15\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=9\\,n\\,\\left(n+1\\right)-3\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{(n+1)(n+2)}{n(n+1)}\\,a_{n}+3\\left\\{\\frac{(n+1)(n+2)}{n(n+1)}-1\\right\\}\\quad(n\\ge1)\\\\a_{1}=15\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=9n(n+1)-3\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 4,
       "score": 14,
@@ -1601,8 +1601,8 @@
       "output": "b2",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{n\\,\\left(n+2\\right)}{\\left(n+1\\right)\\,\\left(n+1+2\\right)}\\,a_{n}+2\\,\\left(\\frac{n\\,\\left(n+2\\right)}{\\left(n+1\\right)\\,\\left(n+1+2\\right)}-1\\right)\\quad(n\\ge1)\\\\a_{1}=\\frac{2}{3}\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=8\\,\\frac{1}{n\\,\\left(n+2\\right)}-2\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{n(n+2)}{(n+1)(n+3)}\\,a_{n}+2\\left\\{\\frac{n(n+2)}{(n+1)(n+3)}-1\\right\\}\\quad(n\\ge1)\\\\a_{1}=\\frac{2}{3}\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=8\\,\\frac{1}{n(n+2)}-2\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 4,
       "score": 14,
@@ -1692,7 +1692,7 @@
       "output": "b2",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{n+1}{n+1+1}\\,a_{n}+3\\,\\left(\\frac{n+1}{n+1+1}-1\\right)\\quad(n\\ge1)\\\\a_{1}=\\frac{1}{2}\\end{gathered}",
+    "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{n+1}{n+2}\\,a_{n}+3\\left(\\frac{n+1}{n+2}-1\\right)\\quad(n\\ge1)\\\\a_{1}=\\frac{1}{2}\\end{gathered}",
     "answer_latex": "\\begin{gathered}a_{n}=7\\,\\frac{1}{n+1}-3\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 4,
@@ -1788,8 +1788,8 @@
       "output": "b1",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}a_{n+1}=3\\,\\frac{2\\,n+1}{2\\,\\left(n+1\\right)+1}\\,a_{n}-6\\,\\frac{1}{2\\,\\left(n+1\\right)+1}\\quad(n\\ge1)\\\\a_{1}=4\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{2\\,n+1}\\,\\left(9\\cdot 3^{n-1}+3\\right)\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}a_{n+1}=3\\,\\frac{2n+1}{2(n+1)+1}\\,a_{n}-6\\,\\frac{1}{2(n+1)+1}\\quad(n\\ge1)\\\\a_{1}=4\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{2n+1}(9\\cdot 3^{n-1}+3)\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 4,
       "score": 14,
@@ -1884,8 +1884,8 @@
       "output": "b1",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}a_{n+1}=3\\,\\frac{2\\,\\left(n+1\\right)+1}{2\\,n+1}\\,a_{n}-2\\,\\left(2\\,\\left(n+1\\right)+1\\right)\\quad(n\\ge1)\\\\a_{1}=18\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=\\left(2\\,n+1\\right)\\,\\left(5\\cdot 3^{n-1}+1\\right)\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}a_{n+1}=3\\,\\frac{2(n+1)+1}{2n+1}\\,a_{n}-2\\{2(n+1)+1\\}\\quad(n\\ge1)\\\\a_{1}=18\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=(2n+1)(5\\cdot 3^{n-1}+1)\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 4,
       "score": 14,
@@ -1981,7 +1981,7 @@
       "index_start": 1
     },
     "statement_latex": "\\begin{gathered}a_{n+1}=3\\,\\frac{n}{n+1}\\,a_{n}-6\\,\\frac{1}{n+1}\\quad(n\\ge1)\\\\a_{1}=12\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{n}\\,\\left(9\\cdot 3^{n-1}+3\\right)\\end{gathered}\\quad(n\\ge1)",
+    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{n}(9\\cdot 3^{n-1}+3)\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 4,
       "score": 14,
@@ -2076,8 +2076,8 @@
       "output": "b1",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}a_{n+1}=2\\,\\frac{n+1}{n}\\,a_{n}-\\left(n+1\\right)\\quad(n\\ge1)\\\\a_{1}=5\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=n\\,\\left(4\\cdot 2^{n-1}+1\\right)\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}a_{n+1}=2\\,\\frac{n+1}{n}\\,a_{n}-(n+1)\\quad(n\\ge1)\\\\a_{1}=5\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=n(4\\cdot 2^{n-1}+1)\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 4,
       "score": 14,
@@ -2172,8 +2172,8 @@
       "output": "b1",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}a_{n+1}=4\\,\\frac{n\\,\\left(n+1\\right)}{\\left(n+1\\right)\\,\\left(n+1+1\\right)}\\,a_{n}-6\\,\\frac{1}{\\left(n+1\\right)\\,\\left(n+1+1\\right)}\\quad(n\\ge1)\\\\a_{1}=4\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{n\\,\\left(n+1\\right)}\\,\\left(6\\cdot 4^{n-1}+2\\right)\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}a_{n+1}=4\\,\\frac{n(n+1)}{(n+1)(n+2)}\\,a_{n}-6\\,\\frac{1}{(n+1)(n+2)}\\quad(n\\ge1)\\\\a_{1}=4\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{n(n+1)}(6\\cdot 4^{n-1}+2)\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 4,
       "score": 14,
@@ -2268,8 +2268,8 @@
       "output": "b1",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}a_{n+1}=3\\,\\frac{n+1}{n+1+1}\\,a_{n}-4\\,\\frac{1}{n+1+1}\\quad(n\\ge1)\\\\a_{1}=4\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{n+1}\\,\\left(6\\cdot 3^{n-1}+2\\right)\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}a_{n+1}=3\\,\\frac{n+1}{n+2}\\,a_{n}-4\\,\\frac{1}{n+2}\\quad(n\\ge1)\\\\a_{1}=4\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{n+1}(6\\cdot 3^{n-1}+2)\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 4,
       "score": 14,
@@ -2364,8 +2364,8 @@
       "output": "b1",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}a_{n+1}=2\\,\\frac{n+1+1}{n+1}\\,a_{n}-3\\,\\left(n+1+1\\right)\\quad(n\\ge1)\\\\a_{1}=24\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=\\left(n+1\\right)\\,\\left(9\\cdot 2^{n-1}+3\\right)\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}a_{n+1}=2\\,\\frac{n+2}{n+1}\\,a_{n}-3(n+2)\\quad(n\\ge1)\\\\a_{1}=24\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=(n+1)(9\\cdot 2^{n-1}+3)\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 4,
       "score": 14,
@@ -2460,8 +2460,8 @@
       "output": "b1",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}a_{n+1}=3\\,\\frac{n\\,\\left(n+2\\right)}{\\left(n+1\\right)\\,\\left(n+1+2\\right)}\\,a_{n}-4\\,\\frac{1}{\\left(n+1\\right)\\,\\left(n+1+2\\right)}\\quad(n\\ge1)\\\\a_{1}=\\frac{10}{3}\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{n\\,\\left(n+2\\right)}\\,\\left(8\\cdot 3^{n-1}+2\\right)\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}a_{n+1}=3\\,\\frac{n(n+2)}{(n+1)(n+3)}\\,a_{n}-4\\,\\frac{1}{(n+1)(n+3)}\\quad(n\\ge1)\\\\a_{1}=\\frac{10}{3}\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{n(n+2)}(8\\cdot 3^{n-1}+2)\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 4,
       "score": 14,
@@ -2556,8 +2556,8 @@
       "output": "b1",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}a_{n+1}=3\\,\\frac{n^{2}}{\\left(n+1\\right)^{2}}\\,a_{n}-6\\,\\frac{1}{\\left(n+1\\right)^{2}}\\quad(n\\ge1)\\\\a_{1}=10\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{n^{2}}\\,\\left(7\\cdot 3^{n-1}+3\\right)\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}a_{n+1}=3\\,\\frac{n^{2}}{(n+1)^{2}}\\,a_{n}-6\\,\\frac{1}{(n+1)^{2}}\\quad(n\\ge1)\\\\a_{1}=10\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{n^{2}}(7\\cdot 3^{n-1}+3)\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 4,
       "score": 14,
@@ -2658,8 +2658,8 @@
       "output": "b2",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{a_{n}}{3\\,\\frac{2\\,n+1}{2\\,\\left(n+1\\right)+1}-6\\,\\frac{1}{2\\,\\left(n+1\\right)+1}\\,a_{n}}\\quad(n\\ge1)\\\\a_{1}=\\frac{1}{4}\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{\\frac{1}{2\\,n+1}\\,\\left(9\\cdot 3^{n-1}+3\\right)}\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{a_{n}}{3\\,\\frac{2n+1}{2(n+1)+1}-6\\,\\frac{1}{2(n+1)+1}\\,a_{n}}\\quad(n\\ge1)\\\\a_{1}=\\frac{1}{4}\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{\\frac{1}{2n+1}(9\\cdot 3^{n-1}+3)}\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 5,
       "score": 20,
@@ -2761,8 +2761,8 @@
       "output": "b2",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{a_{n}}{3\\,\\frac{2\\,\\left(n+1\\right)+1}{2\\,n+1}-2\\,\\left(2\\,\\left(n+1\\right)+1\\right)\\,a_{n}}\\quad(n\\ge1)\\\\a_{1}=\\frac{1}{18}\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{\\left(2\\,n+1\\right)\\,\\left(5\\cdot 3^{n-1}+1\\right)}\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{a_{n}}{3\\,\\frac{2(n+1)+1}{2n+1}-2\\{2(n+1)+1\\}\\,a_{n}}\\quad(n\\ge1)\\\\a_{1}=\\frac{1}{18}\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{(2n+1)(5\\cdot 3^{n-1}+1)}\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 5,
       "score": 20,
@@ -2865,7 +2865,7 @@
       "index_start": 1
     },
     "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{a_{n}}{3\\,\\frac{n}{n+1}-6\\,\\frac{1}{n+1}\\,a_{n}}\\quad(n\\ge1)\\\\a_{1}=\\frac{1}{12}\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{\\frac{1}{n}\\,\\left(9\\cdot 3^{n-1}+3\\right)}\\end{gathered}\\quad(n\\ge1)",
+    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{\\frac{1}{n}(9\\cdot 3^{n-1}+3)}\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 5,
       "score": 20,
@@ -2967,8 +2967,8 @@
       "output": "b2",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{a_{n}}{2\\,\\frac{n+1}{n}-\\left(n+1\\right)\\,a_{n}}\\quad(n\\ge1)\\\\a_{1}=\\frac{1}{5}\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{n\\,\\left(4\\cdot 2^{n-1}+1\\right)}\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{a_{n}}{2\\,\\frac{n+1}{n}-(n+1)\\,a_{n}}\\quad(n\\ge1)\\\\a_{1}=\\frac{1}{5}\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{n(4\\cdot 2^{n-1}+1)}\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 5,
       "score": 20,
@@ -3070,8 +3070,8 @@
       "output": "b2",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{a_{n}}{4\\,\\frac{n\\,\\left(n+1\\right)}{\\left(n+1\\right)\\,\\left(n+1+1\\right)}-6\\,\\frac{1}{\\left(n+1\\right)\\,\\left(n+1+1\\right)}\\,a_{n}}\\quad(n\\ge1)\\\\a_{1}=\\frac{1}{4}\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{\\frac{1}{n\\,\\left(n+1\\right)}\\,\\left(6\\cdot 4^{n-1}+2\\right)}\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{a_{n}}{4\\,\\frac{n(n+1)}{(n+1)(n+2)}-6\\,\\frac{1}{(n+1)(n+2)}\\,a_{n}}\\quad(n\\ge1)\\\\a_{1}=\\frac{1}{4}\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{\\frac{1}{n(n+1)}(6\\cdot 4^{n-1}+2)}\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 5,
       "score": 20,
@@ -3173,8 +3173,8 @@
       "output": "b2",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{a_{n}}{3\\,\\frac{n+1}{n+1+1}-4\\,\\frac{1}{n+1+1}\\,a_{n}}\\quad(n\\ge1)\\\\a_{1}=\\frac{1}{4}\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{\\frac{1}{n+1}\\,\\left(6\\cdot 3^{n-1}+2\\right)}\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{a_{n}}{3\\,\\frac{n+1}{n+2}-4\\,\\frac{1}{n+2}\\,a_{n}}\\quad(n\\ge1)\\\\a_{1}=\\frac{1}{4}\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{\\frac{1}{n+1}(6\\cdot 3^{n-1}+2)}\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 5,
       "score": 20,
@@ -3276,8 +3276,8 @@
       "output": "b2",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{a_{n}}{2\\,\\frac{n+1+1}{n+1}-3\\,\\left(n+1+1\\right)\\,a_{n}}\\quad(n\\ge1)\\\\a_{1}=\\frac{1}{24}\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{\\left(n+1\\right)\\,\\left(9\\cdot 2^{n-1}+3\\right)}\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{a_{n}}{2\\,\\frac{n+2}{n+1}-3(n+2)\\,a_{n}}\\quad(n\\ge1)\\\\a_{1}=\\frac{1}{24}\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{(n+1)(9\\cdot 2^{n-1}+3)}\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 5,
       "score": 20,
@@ -3379,8 +3379,8 @@
       "output": "b2",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{a_{n}}{3\\,\\frac{n\\,\\left(n+2\\right)}{\\left(n+1\\right)\\,\\left(n+1+2\\right)}-4\\,\\frac{1}{\\left(n+1\\right)\\,\\left(n+1+2\\right)}\\,a_{n}}\\quad(n\\ge1)\\\\a_{1}=\\frac{3}{10}\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{\\frac{1}{n\\,\\left(n+2\\right)}\\,\\left(8\\cdot 3^{n-1}+2\\right)}\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{a_{n}}{3\\,\\frac{n(n+2)}{(n+1)(n+3)}-4\\,\\frac{1}{(n+1)(n+3)}\\,a_{n}}\\quad(n\\ge1)\\\\a_{1}=\\frac{3}{10}\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{\\frac{1}{n(n+2)}(8\\cdot 3^{n-1}+2)}\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 5,
       "score": 20,
@@ -3482,8 +3482,8 @@
       "output": "b2",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{a_{n}}{3\\,\\frac{n^{2}}{\\left(n+1\\right)^{2}}-6\\,\\frac{1}{\\left(n+1\\right)^{2}}\\,a_{n}}\\quad(n\\ge1)\\\\a_{1}=\\frac{1}{10}\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{\\frac{1}{n^{2}}\\,\\left(7\\cdot 3^{n-1}+3\\right)}\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{a_{n}}{3\\,\\frac{n^{2}}{(n+1)^{2}}-6\\,\\frac{1}{(n+1)^{2}}\\,a_{n}}\\quad(n\\ge1)\\\\a_{1}=\\frac{1}{10}\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{\\frac{1}{n^{2}}(7\\cdot 3^{n-1}+3)}\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 5,
       "score": 20,
@@ -3571,8 +3571,8 @@
       "output": "b1",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}a_{n+1}=3\\,a_{n}+6\\,n\\quad(n\\ge1)\\\\a_{1}=\\frac{9}{2}\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=9\\cdot 3^{n-1}-3\\,n-\\frac{3}{2}\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}a_{n+1}=3\\,a_{n}+6n\\quad(n\\ge1)\\\\a_{1}=\\frac{9}{2}\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=9\\cdot 3^{n-1}-3n-\\frac{3}{2}\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 3,
       "score": 8,
@@ -3664,8 +3664,8 @@
       "output": "b2",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{a_{n}}{6\\,n\\,a_{n}+3}\\quad(n\\ge1)\\\\a_{1}=\\frac{2}{9}\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{9\\cdot 3^{n-1}-3\\,n-\\frac{3}{2}}\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{a_{n}}{6n\\,a_{n}+3}\\quad(n\\ge1)\\\\a_{1}=\\frac{2}{9}\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{9\\cdot 3^{n-1}-3n-\\frac{3}{2}}\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 5,
       "score": 20,
@@ -3748,8 +3748,8 @@
       "output": "b1",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}a_{n+1}=a_{n}+3\\,\\left(n+1\\right)\\quad(n\\ge1)\\\\a_{1}=9\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=\\frac{3}{2}\\,\\left(n-1\\right)\\,\\left(n+2\\right)+9\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}a_{n+1}=a_{n}+3(n+1)\\quad(n\\ge1)\\\\a_{1}=9\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=\\frac{3}{2}(n-1)(n+2)+9\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 1,
       "score": 3,
@@ -3831,8 +3831,8 @@
       "output": "b1",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}a_{n+1}=a_{n}+3\\,n\\,\\left(n+1\\right)\\quad(n\\ge1)\\\\a_{1}=9\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=\\left(n-1\\right)\\,n\\,\\left(n+1\\right)+9\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}a_{n+1}=a_{n}+3n(n+1)\\quad(n\\ge1)\\\\a_{1}=9\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=(n-1)n(n+1)+9\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 2,
       "score": 4,
@@ -3914,8 +3914,8 @@
       "output": "b1",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}a_{n+1}=a_{n}+2\\,n+1\\quad(n\\ge1)\\\\a_{1}=5\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=\\left(n-1\\right)\\,\\left(n+1\\right)+5\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}a_{n+1}=a_{n}+2n+1\\quad(n\\ge1)\\\\a_{1}=5\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=(n-1)(n+1)+5\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 1,
       "score": 3,
@@ -3997,8 +3997,8 @@
       "output": "b1",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}a_{n+1}=a_{n}+n\\,\\left(n+2\\right)\\quad(n\\ge1)\\\\a_{1}=5\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{6}\\,\\left(n-1\\right)\\,n\\,\\left(2\\,n+5\\right)+5\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}a_{n+1}=a_{n}+n(n+2)\\quad(n\\ge1)\\\\a_{1}=5\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{6}(n-1)n(2n+5)+5\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 2,
       "score": 4,
@@ -4081,7 +4081,7 @@
       "index_start": 1
     },
     "statement_latex": "\\begin{gathered}a_{n+1}=a_{n}+n\\quad(n\\ge1)\\\\a_{1}=4\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{2}\\,\\left(n-1\\right)\\,n+4\\end{gathered}\\quad(n\\ge1)",
+    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{2}(n-1)n+4\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 1,
       "score": 3,
@@ -4164,7 +4164,7 @@
       "index_start": 1
     },
     "statement_latex": "\\begin{gathered}a_{n+1}=a_{n}+n^{2}\\quad(n\\ge1)\\\\a_{1}=4\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{6}\\,\\left(n-1\\right)\\,n\\,\\left(2\\,n-1\\right)+4\\end{gathered}\\quad(n\\ge1)",
+    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{6}(n-1)n(2n-1)+4\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 2,
       "score": 4,
@@ -4374,8 +4374,8 @@
       "output": "b2",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}n\\,\\left(n+1\\right)\\,a_{n+2}=7\\,n\\,\\left(n+2\\right)\\,a_{n+1}-12\\,\\left(n+1\\right)\\,\\left(n+2\\right)\\,a_{n}\\quad(n\\ge1)\\\\a_{1}=4\\quad a_{2}=30\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=n\\,\\left(3^{n-1}+3\\cdot 4^{n-1}\\right)\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}n(n+1)\\,a_{n+2}=7n(n+2)\\,a_{n+1}-12(n+1)(n+2)\\,a_{n}\\quad(n\\ge1)\\\\a_{1}=4\\quad a_{2}=30\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=n(3^{n-1}+3\\cdot 4^{n-1})\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 4,
       "score": 14,
@@ -4488,8 +4488,8 @@
       "output": "b2",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}\\left(2\\,n+1\\right)\\,\\left(2\\,\\left(n+1\\right)+1\\right)\\,a_{n+2}=6\\,\\left(2\\,n+1\\right)\\,\\left(2\\,\\left(n+2\\right)+1\\right)\\,a_{n+1}-8\\,\\left(2\\,\\left(n+1\\right)+1\\right)\\,\\left(2\\,\\left(n+2\\right)+1\\right)\\,a_{n}\\quad(n\\ge1)\\\\a_{1}=30\\quad a_{2}=150\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=\\left(2\\,n+1\\right)\\,\\left(5\\cdot 2^{n-1}+5\\cdot 4^{n-1}\\right)\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}(2n+1)\\{2(n+1)+1\\}\\,a_{n+2}=6(2n+1)\\{2(n+2)+1\\}\\,a_{n+1}-8\\{2(n+1)+1\\}\\{2(n+2)+1\\}\\,a_{n}\\quad(n\\ge1)\\\\a_{1}=30\\quad a_{2}=150\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=(2n+1)(5\\cdot 2^{n-1}+5\\cdot 4^{n-1})\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 4,
       "score": 14,
@@ -4602,8 +4602,8 @@
       "output": "b2",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}\\left(n+1\\right)\\,\\left(n+2\\right)\\,a_{n+2}=6\\,\\left(n+1\\right)\\,\\left(n+3\\right)\\,a_{n+1}-8\\,\\left(n+2\\right)\\,\\left(n+3\\right)\\,a_{n}\\quad(n\\ge1)\\\\a_{1}=6\\quad a_{2}=30\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=\\left(n+1\\right)\\,\\left(2\\cdot 4^{n-1}+2^{n-1}\\right)\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}(n+1)(n+2)\\,a_{n+2}=6(n+1)(n+3)\\,a_{n+1}-8(n+2)(n+3)\\,a_{n}\\quad(n\\ge1)\\\\a_{1}=6\\quad a_{2}=30\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=(n+1)(2\\cdot 4^{n-1}+2^{n-1})\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 4,
       "score": 14,
@@ -4708,8 +4708,8 @@
       "output": "b2",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}\\left(n+1\\right)\\,a_{n+2}=\\left(5\\,n+9\\right)\\,a_{n+1}-4\\,\\left(n+2\\right)\\,a_{n}\\quad(n\\ge1)\\\\a_{1}=6\\quad a_{2}=18\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=\\left(2\\,n-\\frac{2}{3}\\right)\\cdot 4^{n-1}+\\frac{14}{3}\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}(n+1)\\,a_{n+2}=(5n+9)\\,a_{n+1}-4(n+2)\\,a_{n}\\quad(n\\ge1)\\\\a_{1}=6\\quad a_{2}=18\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=\\left(2n-\\frac{2}{3}\\right)\\cdot 4^{n-1}+\\frac{14}{3}\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 5,
       "score": 20,
@@ -4816,7 +4816,7 @@
       "output": "b2",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}n\\,a_{n+2}=\\left(4\\,n+3\\right)\\,a_{n+1}-3\\,\\left(n+1\\right)\\,a_{n}\\quad(n\\ge1)\\\\a_{1}=1\\quad a_{2}=3\\end{gathered}",
+    "statement_latex": "\\begin{gathered}n\\,a_{n+2}=(4n+3)\\,a_{n+1}-3(n+1)\\,a_{n}\\quad(n\\ge1)\\\\a_{1}=1\\quad a_{2}=3\\end{gathered}",
     "answer_latex": "\\begin{gathered}a_{n}=\\left(n-\\frac{3}{2}\\right)\\cdot 3^{n-1}+\\frac{3}{2}\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 5,
@@ -4924,8 +4924,8 @@
       "output": "b2",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}\\left(2\\,n+1\\right)\\,a_{n+2}=\\left(10\\,n+13\\right)\\,a_{n+1}-4\\,\\left(2\\,\\left(n+1\\right)+1\\right)\\,a_{n}\\quad(n\\ge1)\\\\a_{1}=4\\quad a_{2}=22\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=\\left(4\\,n-\\frac{10}{3}\\right)\\cdot 4^{n-1}+\\frac{10}{3}\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}(2n+1)\\,a_{n+2}=(10n+13)\\,a_{n+1}-4\\{2(n+1)+1\\}\\,a_{n}\\quad(n\\ge1)\\\\a_{1}=4\\quad a_{2}=22\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=\\left(4n-\\frac{10}{3}\\right)\\cdot 4^{n-1}+\\frac{10}{3}\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 5,
       "score": 20,
@@ -5112,7 +5112,7 @@
       "index_start": 1
     },
     "statement_latex": "\\begin{gathered}a_{n+2}=2\\,a_{n+1}-a_{n}+6\\quad(n\\ge1)\\\\a_{1}=6\\quad a_{2}=9\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=3\\,\\left(n-1\\right)+3\\,\\left(n-1\\right)\\,\\left(n-1-1\\right)+6\\end{gathered}\\quad(n\\ge1)",
+    "answer_latex": "\\begin{gathered}a_{n}=3(n-1)+3(n-1)(n-2)+6\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 4,
       "score": 14,
@@ -5209,7 +5209,7 @@
       "output": "b2",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}\\sum_{k=1}^{n+1}a_{k}=4\\,\\sum_{k=1}^{n}a_{k}-15\\,n+\\frac{19}{2}\\quad(n\\ge1)\\\\\\sum_{k=1}^{1}a_{k}=\\frac{19}{2}\\end{gathered}",
+    "statement_latex": "\\begin{gathered}\\sum_{k=1}^{n+1}a_{k}=4\\,\\sum_{k=1}^{n}a_{k}-15n+\\frac{19}{2}\\quad(n\\ge1)\\\\\\sum_{k=1}^{1}a_{k}=\\frac{19}{2}\\end{gathered}",
     "answer_latex": "\\begin{gathered}a_{n}=\\frac{9}{2}\\cdot 4^{n-1}+5\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 2,
@@ -5419,8 +5419,8 @@
       "output": "b3",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}\\left(2\\,n+1\\right)\\,\\left(2\\,\\left(n+1\\right)+1\\right)\\,\\sum_{k=1}^{n+2}a_{k}=7\\,\\left(2\\,n+1\\right)\\,\\left(2\\,\\left(n+2\\right)+1\\right)\\,\\sum_{k=1}^{n+1}a_{k}-12\\,\\left(2\\,\\left(n+1\\right)+1\\right)\\,\\left(2\\,\\left(n+2\\right)+1\\right)\\,\\sum_{k=1}^{n}a_{k}\\quad(n\\ge1)\\\\\\sum_{k=1}^{1}a_{k}=\\frac{9}{2}\\quad \\sum_{k=1}^{2}a_{k}=\\frac{105}{2}\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=\\left(2\\,n+1\\right)\\,\\left(6\\cdot 4^{n-1}-\\frac{9}{2}\\cdot 3^{n-1}\\right)-\\left(2\\,\\left(n-1\\right)+1\\right)\\,\\left(\\frac{3}{2}\\cdot 4^{n-1}-\\frac{3}{2}\\cdot 3^{n-1}\\right)\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}(2n+1)\\{2(n+1)+1\\}\\,\\sum_{k=1}^{n+2}a_{k}=7(2n+1)\\{2(n+2)+1\\}\\,\\sum_{k=1}^{n+1}a_{k}-12\\{2(n+1)+1\\}\\{2(n+2)+1\\}\\,\\sum_{k=1}^{n}a_{k}\\quad(n\\ge1)\\\\\\sum_{k=1}^{1}a_{k}=\\frac{9}{2}\\quad \\sum_{k=1}^{2}a_{k}=\\frac{105}{2}\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=(2n+1)\\left(6\\cdot 4^{n-1}-\\frac{9}{2}\\cdot 3^{n-1}\\right)-\\{2(n-1)+1\\}\\left(\\frac{3}{2}\\cdot 4^{n-1}-\\frac{3}{2}\\cdot 3^{n-1}\\right)\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 5,
       "score": 20,
@@ -5532,8 +5532,8 @@
       "output": "b3",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}n\\,\\left(n+1\\right)\\,\\sum_{k=1}^{n+2}a_{k}=5\\,n\\,\\left(n+2\\right)\\,\\sum_{k=1}^{n+1}a_{k}-6\\,\\left(n+1\\right)\\,\\left(n+2\\right)\\,\\sum_{k=1}^{n}a_{k}\\quad(n\\ge1)\\\\\\sum_{k=1}^{1}a_{k}=3\\quad \\sum_{k=1}^{2}a_{k}=16\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=n\\,\\left(2\\cdot 3^{n-1}+2^{n-1}\\right)-\\left(n-1\\right)\\,\\left(\\frac{2}{3}\\cdot 3^{n-1}+\\frac{1}{2}\\cdot 2^{n-1}\\right)\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}n(n+1)\\,\\sum_{k=1}^{n+2}a_{k}=5n(n+2)\\,\\sum_{k=1}^{n+1}a_{k}-6(n+1)(n+2)\\,\\sum_{k=1}^{n}a_{k}\\quad(n\\ge1)\\\\\\sum_{k=1}^{1}a_{k}=3\\quad \\sum_{k=1}^{2}a_{k}=16\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=n(2\\cdot 3^{n-1}+2^{n-1})-(n-1)\\left(\\frac{2}{3}\\cdot 3^{n-1}+\\frac{1}{2}\\cdot 2^{n-1}\\right)\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 5,
       "score": 20,
@@ -5645,8 +5645,8 @@
       "output": "b3",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}\\left(n+1\\right)\\,\\left(n+1+1\\right)\\,\\sum_{k=1}^{n+2}a_{k}=5\\,\\left(n+1\\right)\\,\\left(n+2+1\\right)\\,\\sum_{k=1}^{n+1}a_{k}-6\\,\\left(n+1+1\\right)\\,\\left(n+2+1\\right)\\,\\sum_{k=1}^{n}a_{k}\\quad(n\\ge1)\\\\\\sum_{k=1}^{1}a_{k}=4\\quad \\sum_{k=1}^{2}a_{k}=30\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=\\left(n+1\\right)\\,\\left(6\\cdot 3^{n-1}-4\\cdot 2^{n-1}\\right)-\\left(n-1+1\\right)\\,\\left(2\\cdot 3^{n-1}-2\\cdot 2^{n-1}\\right)\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}(n+1)(n+2)\\,\\sum_{k=1}^{n+2}a_{k}=5(n+1)(n+3)\\,\\sum_{k=1}^{n+1}a_{k}-6(n+2)(n+3)\\,\\sum_{k=1}^{n}a_{k}\\quad(n\\ge1)\\\\\\sum_{k=1}^{1}a_{k}=4\\quad \\sum_{k=1}^{2}a_{k}=30\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=(n+1)(6\\cdot 3^{n-1}-4\\cdot 2^{n-1})-n(2\\cdot 3^{n-1}-2\\cdot 2^{n-1})\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 5,
       "score": 20,
@@ -5743,8 +5743,8 @@
       "output": "b2",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}\\sum_{k=1}^{n}a_{k}=\\frac{4}{3}\\,a_{n}+\\frac{5}{2}\\,n\\,\\left(n+1\\right)-\\frac{20}{3}\\,n-2\\quad(n\\ge1)\\\\a_{1}=11\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=6\\cdot 4^{n-1}+5\\,n\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}\\sum_{k=1}^{n}a_{k}=\\frac{4}{3}\\,a_{n}+\\frac{5}{2}n(n+1)-\\frac{20}{3}n-2\\quad(n\\ge1)\\\\a_{1}=11\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=6\\cdot 4^{n-1}+5n\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 2,
       "score": 6,
@@ -5934,7 +5934,7 @@
       "index_start": 1
     },
     "statement_latex": "\\begin{gathered}a_{n+1}=2^{2n+1}\\,a_{n}\\quad(n\\ge1)\\\\a_{1}=\\frac{4}{5}\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=\\frac{4}{5}\\cdot 2^{\\left(n-1\\right)\\left(n+1\\right)}\\end{gathered}\\quad(n\\ge1)",
+    "answer_latex": "\\begin{gathered}a_{n}=\\frac{4}{5}\\cdot 2^{(n-1)(n+1)}\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 3,
       "score": 9,
@@ -6246,8 +6246,8 @@
       "output": "b4",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}a_{n+2}\\,a_{n}=2^{3\\left(2n+1\\right)}\\,a_{n+1}^{2}\\quad(n\\ge1)\\\\a_{1}=2\\quad a_{2}=16\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=2^{1+3\\left(n-1\\right)+3\\left(2\\binom{n}{3}+\\binom{n-1}{2}\\right)}\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}a_{n+2}\\,a_{n}=2^{3(2n+1)}\\,a_{n+1}^{2}\\quad(n\\ge1)\\\\a_{1}=2\\quad a_{2}=16\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=2^{3n-2+3\\left(2\\binom{n}{3}+\\binom{n-1}{2}\\right)}\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 5,
       "score": 20,
@@ -6379,7 +6379,7 @@
       "index_start": 1
     },
     "statement_latex": "\\begin{gathered}a_{n+2}\\,a_{n}=2^{n}\\,a_{n+1}^{2}\\quad(n\\ge1)\\\\a_{1}=2\\quad a_{2}=8\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=2^{1+2\\left(n-1\\right)+\\binom{n}{3}}\\end{gathered}\\quad(n\\ge1)",
+    "answer_latex": "\\begin{gathered}a_{n}=2^{2n-1+\\binom{n}{3}}\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 5,
       "score": 20,
@@ -6496,7 +6496,7 @@
       "index_start": 1
     },
     "statement_latex": "\\begin{gathered}a_{n+2}\\,a_{n}=3^{2}\\,a_{n+1}^{2}\\quad(n\\ge1)\\\\a_{1}=3\\quad a_{2}=9\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=3^{1+n-1+2\\binom{n-1}{2}}\\end{gathered}\\quad(n\\ge1)",
+    "answer_latex": "\\begin{gathered}a_{n}=3^{n+2\\binom{n-1}{2}}\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 5,
       "score": 20,
@@ -6599,7 +6599,7 @@
       "index_start": 1
     },
     "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{9}{2}\\,a_{n}+\\frac{1}{2}\\,b_{n}\\\\b_{n+1}=\\frac{1}{2}\\,a_{n}+\\frac{9}{2}\\,b_{n}\\quad(n\\ge1)\\\\a_{1}=\\frac{5}{2}\\quad b_{1}=-\\frac{1}{2}\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{2}\\,\\left(2\\cdot 5^{n-1}+3\\cdot 4^{n-1}\\right)\\\\b_{n}=\\frac{1}{2}\\,\\left(2\\cdot 5^{n-1}-3\\cdot 4^{n-1}\\right)\\end{gathered}\\quad(n\\ge1)",
+    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{2}(2\\cdot 5^{n-1}+3\\cdot 4^{n-1})\\\\b_{n}=\\frac{1}{2}(2\\cdot 5^{n-1}-3\\cdot 4^{n-1})\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 3,
       "score": 9,
@@ -6699,7 +6699,7 @@
       "index_start": 1
     },
     "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{9}{2}\\,a_{n}+\\frac{3}{2}\\,b_{n}\\\\b_{n+1}=\\frac{1}{6}\\,a_{n}+\\frac{9}{2}\\,b_{n}\\quad(n\\ge1)\\\\a_{1}=\\frac{5}{2}\\quad b_{1}=-\\frac{1}{6}\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{2}\\,\\left(2\\cdot 5^{n-1}+3\\cdot 4^{n-1}\\right)\\\\b_{n}=\\frac{1}{6}\\,\\left(2\\cdot 5^{n-1}-3\\cdot 4^{n-1}\\right)\\end{gathered}\\quad(n\\ge1)",
+    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{2}(2\\cdot 5^{n-1}+3\\cdot 4^{n-1})\\\\b_{n}=\\frac{1}{6}(2\\cdot 5^{n-1}-3\\cdot 4^{n-1})\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 3,
       "score": 9,
@@ -6809,8 +6809,8 @@
       "output": "b2",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}\\left(2\\,n+1\\right)\\,a_{n+1}=\\left(2\\,\\left(n+1\\right)+1\\right)\\,\\left(\\frac{9}{2}\\,a_{n}+\\frac{1}{2}\\,b_{n}\\right)\\\\\\left(2\\,n+1\\right)\\,b_{n+1}=\\left(2\\,\\left(n+1\\right)+1\\right)\\,\\left(\\frac{1}{2}\\,a_{n}+\\frac{9}{2}\\,b_{n}\\right)\\quad(n\\ge1)\\\\a_{1}=\\frac{15}{2}\\quad b_{1}=-\\frac{3}{2}\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{2}\\,\\left(2\\,n+1\\right)\\,\\left(2\\cdot 5^{n-1}+3\\cdot 4^{n-1}\\right)\\\\b_{n}=\\frac{1}{2}\\,\\left(2\\,n+1\\right)\\,\\left(2\\cdot 5^{n-1}-3\\cdot 4^{n-1}\\right)\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}(2n+1)\\,a_{n+1}=\\{2(n+1)+1\\}\\left(\\frac{9}{2}\\,a_{n}+\\frac{1}{2}\\,b_{n}\\right)\\\\(2n+1)\\,b_{n+1}=\\{2(n+1)+1\\}\\left(\\frac{1}{2}\\,a_{n}+\\frac{9}{2}\\,b_{n}\\right)\\quad(n\\ge1)\\\\a_{1}=\\frac{15}{2}\\quad b_{1}=-\\frac{3}{2}\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{2}(2n+1)(2\\cdot 5^{n-1}+3\\cdot 4^{n-1})\\\\b_{n}=\\frac{1}{2}(2n+1)(2\\cdot 5^{n-1}-3\\cdot 4^{n-1})\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 4,
       "score": 14,
@@ -6921,8 +6921,8 @@
       "output": "b2",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}n\\,a_{n+1}=\\left(n+1\\right)\\,\\left(4\\,a_{n}+b_{n}\\right)\\\\n\\,b_{n+1}=\\left(n+1\\right)\\,\\left(a_{n}+4\\,b_{n}\\right)\\quad(n\\ge1)\\\\a_{1}=\\frac{5}{3}\\quad b_{1}=\\frac{2}{3}\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{2}\\,n\\,\\left(\\frac{7}{3}\\cdot 5^{n-1}+3^{n-1}\\right)\\\\b_{n}=\\frac{1}{2}\\,n\\,\\left(\\frac{7}{3}\\cdot 5^{n-1}-3^{n-1}\\right)\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}n\\,a_{n+1}=(n+1)(4\\,a_{n}+b_{n})\\\\n\\,b_{n+1}=(n+1)(a_{n}+4\\,b_{n})\\quad(n\\ge1)\\\\a_{1}=\\frac{5}{3}\\quad b_{1}=\\frac{2}{3}\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{2}n\\left(\\frac{7}{3}\\cdot 5^{n-1}+3^{n-1}\\right)\\\\b_{n}=\\frac{1}{2}n\\left(\\frac{7}{3}\\cdot 5^{n-1}-3^{n-1}\\right)\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 4,
       "score": 14,
@@ -7033,8 +7033,8 @@
       "output": "b2",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}\\left(n+1\\right)\\,a_{n+1}=\\left(n+1+1\\right)\\,\\left(4\\,a_{n}+b_{n}\\right)\\\\\\left(n+1\\right)\\,b_{n+1}=\\left(n+1+1\\right)\\,\\left(a_{n}+4\\,b_{n}\\right)\\quad(n\\ge1)\\\\a_{1}=\\frac{3}{2}\\quad b_{1}=-\\frac{1}{2}\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{2}\\,\\left(n+1\\right)\\,\\left(\\frac{1}{2}\\cdot 5^{n-1}+3^{n-1}\\right)\\\\b_{n}=\\frac{1}{2}\\,\\left(n+1\\right)\\,\\left(\\frac{1}{2}\\cdot 5^{n-1}-3^{n-1}\\right)\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}(n+1)\\,a_{n+1}=(n+2)(4\\,a_{n}+b_{n})\\\\(n+1)\\,b_{n+1}=(n+2)(a_{n}+4\\,b_{n})\\quad(n\\ge1)\\\\a_{1}=\\frac{3}{2}\\quad b_{1}=-\\frac{1}{2}\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{2}(n+1)\\left(\\frac{1}{2}\\cdot 5^{n-1}+3^{n-1}\\right)\\\\b_{n}=\\frac{1}{2}(n+1)\\left(\\frac{1}{2}\\cdot 5^{n-1}-3^{n-1}\\right)\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 4,
       "score": 14,
@@ -7150,7 +7150,7 @@
       "index_start": 1
     },
     "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{9}{2}\\,a_{n}+\\frac{1}{2}\\,b_{n}-6\\\\b_{n+1}=\\frac{1}{2}\\,a_{n}+\\frac{9}{2}\\,b_{n}-6\\quad(n\\ge1)\\\\a_{1}=4\\quad b_{1}=1\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{2}\\,\\left(2\\cdot 5^{n-1}+3\\cdot 4^{n-1}+3\\right)\\\\b_{n}=\\frac{1}{2}\\,\\left(2\\cdot 5^{n-1}-3\\cdot 4^{n-1}+3\\right)\\end{gathered}\\quad(n\\ge1)",
+    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{2}(2\\cdot 5^{n-1}+3\\cdot 4^{n-1}+3)\\\\b_{n}=\\frac{1}{2}(2\\cdot 5^{n-1}-3\\cdot 4^{n-1}+3)\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 3,
       "score": 9,
@@ -7266,8 +7266,8 @@
       "output": "b2",
       "index_start": 1
     },
-    "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{9}{2}\\,a_{n}+\\frac{1}{2}\\,b_{n}+6\\,n\\\\b_{n+1}=\\frac{1}{2}\\,a_{n}+\\frac{9}{2}\\,b_{n}+6\\,n\\quad(n\\ge1)\\\\a_{1}=\\frac{5}{8}\\quad b_{1}=-\\frac{19}{8}\\end{gathered}",
-    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{2}\\,\\left(2\\cdot 5^{n-1}-3\\,n+3\\cdot 4^{n-1}-\\frac{3}{4}\\right)\\\\b_{n}=\\frac{1}{2}\\,\\left(2\\cdot 5^{n-1}-3\\,n-3\\cdot 4^{n-1}-\\frac{3}{4}\\right)\\end{gathered}\\quad(n\\ge1)",
+    "statement_latex": "\\begin{gathered}a_{n+1}=\\frac{9}{2}\\,a_{n}+\\frac{1}{2}\\,b_{n}+6n\\\\b_{n+1}=\\frac{1}{2}\\,a_{n}+\\frac{9}{2}\\,b_{n}+6n\\quad(n\\ge1)\\\\a_{1}=\\frac{5}{8}\\quad b_{1}=-\\frac{19}{8}\\end{gathered}",
+    "answer_latex": "\\begin{gathered}a_{n}=\\frac{1}{2}\\left(2\\cdot 5^{n-1}-3n+3\\cdot 4^{n-1}-\\frac{3}{4}\\right)\\\\b_{n}=\\frac{1}{2}\\left(2\\cdot 5^{n-1}-3n-3\\cdot 4^{n-1}-\\frac{3}{4}\\right)\\end{gathered}\\quad(n\\ge1)",
     "classification": {
       "level": 5,
       "score": 20,

@@ -846,7 +846,7 @@ fn route(
         .steps
         .iter()
         .map(|s| SolutionStep {
-            text: s.text.clone(),
+            text: crate::brackets::nest_text(&s.text),
             latex: s.equation.as_ref().map(Equation::latex),
             reason: s.reason.clone(),
         })
@@ -855,7 +855,7 @@ fn route(
         id: format!("{id}:{}", d.method_name),
         method_id: id.into(),
         method_name: d.method_name.clone(),
-        hint: d.hint.clone(),
+        hint: crate::brackets::nest_text(&d.hint),
         level: c.level,
         score: c.score,
         classification: c,

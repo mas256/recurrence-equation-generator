@@ -1024,7 +1024,7 @@ pub fn explain(
   Route::Constant{value}=>("初期条件と同じ値が続くか確認する。",vec![step(format!("すべての項を {} とすると初期条件と元の漸化式を満たす。次項は一意に定まるため、これが求める数列である。",value),None,"定数解の代入と一意性")]),
   Route::First{p,q,initial}=>("倍率0・倍率1・定数解への退化を先に調べる。",first_steps(p,q,initial)?),
   Route::Reduced{p,q,initial}=>{
-   let mut steps=vec![step(format!("aₙ₊₁={} aₙ+{} となるかを調べる。この関係のずれをeₙとすると、元の3項間からeₙ₊₁はeₙの定数倍となる。初期条件よりe₁=0なので、すべてのずれが零になる。",p,q),Some(Equation::new(Expr::term("a",1),Expr::add(vec![Expr::mul(vec![rat(p),Expr::term("a",0)]),rat(q)]))),"ずれの初項と漸化式から帰納する")];steps.extend(first_steps(p,q,initial)?);("初期条件により特性成分の一方が消えないか調べる。",steps)
+   let mut steps=vec![step(format!("aₙ₊₁={}aₙ+{} となるかを調べる。この関係のずれをeₙとすると、元の3項間からeₙ₊₁はeₙの定数倍となる。初期条件よりe₁=0なので、すべてのずれが零になる。",crate::brackets::text_coefficient(p),q),Some(Equation::new(Expr::term("a",1),Expr::add(vec![Expr::mul(vec![rat(p),Expr::term("a",0)]),rat(q)]))),"ずれの初項と漸化式から帰納する")];steps.extend(first_steps(p,q,initial)?);("初期条件により特性成分の一方が消えないか調べる。",steps)
   },
   Route::Zero{p,first,second}=>{
    let text=if p.is_zero(){format!("元の式はaₙ₊₂=0。初項 {} と第2項 {} は独立で、第3項以降が零になる。",first,second)}else{format!("元の式はaₙ₊₂={}aₙ₊₁。第2項 {} からは公比 {} の等比数列で、初項 {} は独立である。",p,second,p,first)};
@@ -1044,15 +1044,15 @@ pub fn explain(
    if !forcing.is_zero(){let text=if r.is_one(){format!("k=n−1として特解 {}k(k−1)/2 を引くと定数の第2階差が消える。これは階差が等差数列になることからも求められる。",forcing)}else{format!("一定の特解 {} を引く。これは(1−{})²h={}を解いて得られる。",shift,r,forcing)};steps.push(step(text,None,"特性根1で特解の形が変わる"));}
    steps.extend([
     step(format!("同次部分の特性方程式は(λ−{})²=0。重根では同じ等比数列を2つ足しても一般解にならない。",r),None,"特性多項式の判別式が零"),
-    step(format!("特解を除いた数列をbₙとする。cₙ=bₙ/({})^(n−1) とおくとcₙ₊₂−2cₙ₊₁+cₙ=0となり、cₙは等差数列になる。",r),None,"r≠0を確認して正規化する"),
-    step(format!("初期条件よりc₁={}、公差={}。同次解は({}+{}(n−1))({})^(n−1)。特解があれば加える。",a,b,a,b,r),None,"重根の一般解と2つの初期条件"),
+    step(format!("特解を除いた数列をbₙとする。cₙ=bₙ/{}^(n−1) とおくとcₙ₊₂−2cₙ₊₁+cₙ=0となり、cₙは等差数列になる。",crate::brackets::text_base(r)),None,"r≠0を確認して正規化する"),
+    step(format!("初期条件よりc₁={}、公差={}。同次解は{}。特解があれば加える。",a,b,crate::brackets::text_times_power(&format!("({}+{}(n−1))",a,crate::brackets::text_coefficient(b)),r,"n−1")),None,"重根の一般解と2つの初期条件"),
    ]);("重根では等比の倍率を取り除いた数列を考える。",steps)
   },
   Route::Distinct{r,s,a,b,shift,forcing}=>{
    let mut steps=vec![];if !forcing.is_zero(){steps.push(step(format!("一定の特解 {} を引いて同次式にする。h=(p+q)h+Fを解くとこの値を得る。",shift),None,"1−p−q≠0を確認する"));}
    steps.extend([
     step(format!("特性方程式は(λ−{})(λ−{})=0。異なる2根は {} と {}。",r,s,r,s),None,"表示された係数から特性根を求める"),
-    step(format!("同次解をA({})^(n−1)+B({})^(n−1)とおき、第1項と第2項を代入する。",r,s),None,"異なる2根なので2本の一次方程式は一意に解ける"),
+    step(format!("同次解を{}+{}とおき、第1項と第2項を代入する。",crate::brackets::text_times_power("A",r,"n−1"),crate::brackets::text_times_power("B",s,"n−1")),None,"異なる2根なので2本の一次方程式は一意に解ける"),
     step(format!("初期条件を解くとA={}、B={}。定数特解があれば最後に加える。",a,b),None,"2つの初期条件で2つの係数を決める"),
    ]);("退化を調べてから特性方程式の根を求める。",steps)
   },

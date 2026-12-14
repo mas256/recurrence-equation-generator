@@ -258,10 +258,47 @@ impl NatExpr {
             }
         })
     }
+    /// `an+b` for an index expression linear in n.
+    fn linear(&self) -> Option<(i64, i64)> {
+        Some(match self {
+            Self::Index => (1, 0),
+            Self::Constant { value } => (0, i64::from(*value)),
+            Self::Add { left, right } => {
+                let (a, b) = left.linear()?;
+                let (c, d) = right.linear()?;
+                (a + c, b + d)
+            }
+            Self::Sub { left, right } => {
+                let (a, b) = left.linear()?;
+                let (c, d) = right.linear()?;
+                (a - c, b - d)
+            }
+            Self::Mul { left, right } => match (left.linear()?, right.linear()?) {
+                ((0, k), (a, b)) | ((a, b), (0, k)) => (k * a, k * b),
+                _ => return None,
+            },
+            _ => return None,
+        })
+    }
+    /// A sum or difference such as n-1-1 or 2(n+1)+1 is displayed collected,
+    /// as n-2 or 2n+3; products such as 2(n-1) keep their written form.
+    fn collected(&self) -> Option<(i64, i64)> {
+        match self {
+            Self::Add { .. } | Self::Sub { .. } => self.linear().filter(|(a, _)| *a >= 1),
+            _ => None,
+        }
+    }
     /// 0: atom, 1: product, 2: power, 3: sum or difference.
     fn precedence(&self) -> u8 {
         if let Some(simplified) = self.unit_product() {
             return simplified.map_or(0, Self::precedence);
+        }
+        if let Some((a, b)) = self.collected() {
+            return match (a, b) {
+                (1, 0) => 0,
+                (_, 0) => 1,
+                _ => 3,
+            };
         }
         match self {
             Self::Add { .. } | Self::Sub { .. } => 3,
@@ -281,6 +318,9 @@ impl NatExpr {
     /// A product with a factor 1 is shown as the other factor, and a product
     /// of two constants as its value (`None`), e.g. 2^{2} rather than 2^{2\\cdot 1}.
     fn unit_product(&self) -> Option<Option<&Self>> {
+        if let Some(shown) = self.shown_as() {
+            return Some(Some(shown));
+        }
         let Self::Mul { left, right } = self else {
             return None;
         };
@@ -292,11 +332,40 @@ impl NatExpr {
             _ => None,
         }
     }
+    fn is_displayed_zero(&self) -> bool {
+        match self {
+            Self::Constant { value } => *value == 0,
+            Self::Mul { left, right } => left.is_displayed_zero() || right.is_displayed_zero(),
+            _ => false,
+        }
+    }
+    /// A part shown in place of the whole: 0\cdot 2^{n}+x as x and
+    /// \lfloor x/1\rfloor as x.
+    fn shown_as(&self) -> Option<&Self> {
+        match self {
+            Self::Add { left, right } if left.is_displayed_zero() => Some(right),
+            Self::Add { left, right } if right.is_displayed_zero() => Some(left),
+            Self::Div {
+                numerator,
+                denominator,
+            } if **denominator == Self::constant(1) => Some(numerator),
+            _ => None,
+        }
+    }
     /// Index expressions that can carry `!` or `^` without parentheses.
     pub fn is_atom(&self) -> bool {
         self.precedence() == 0
     }
     pub fn latex(&self) -> String {
+        crate::brackets::nest_tex(&self.raw_latex())
+    }
+    fn raw_latex(&self) -> String {
+        if let Some(shown) = self.shown_as() {
+            return shown.raw_latex();
+        }
+        if let Some((a, b)) = self.collected() {
+            return linear_latex(a, b);
+        }
         match self {
             Self::Index => "n".into(),
             Self::Constant { value } => value.to_string(),
@@ -546,14 +615,66 @@ impl Expr {
         }
     }
     pub fn latex(&self) -> String {
+        crate::brackets::nest_tex(&self.raw_latex())
+    }
+    /// 1^{k} is shown as 1, so that it can be left out of a product.
+    fn is_displayed_one(&self) -> bool {
+        match self {
+            Self::Rational { value } => value.is_one(),
+            Self::Pow { base, .. } => base.is_displayed_one(),
+            _ => false,
+        }
+    }
+    /// Whether the expression is displayed as a sum, so that it needs
+    /// parentheses as a factor.
+    fn is_displayed_sum(&self) -> bool {
+        match self {
+            // n+1-1 is shown as n.
+            Self::Add { .. } => top_level_sum(&self.raw_latex()),
+            Self::NatCast { value } => value.precedence() == 3,
+            Self::Pow {
+                base,
+                exponent: NatExpr::Constant { value: 1 },
+            } => base.is_displayed_sum(),
+            Self::Div {
+                numerator,
+                denominator,
+            } if denominator.is_displayed_one() => numerator.is_displayed_sum(),
+            _ => false,
+        }
+    }
+    fn raw_latex(&self) -> String {
         match self {
             Self::Rational { value } => value.latex(),
             Self::NatCast { value } => value.latex(),
             Self::Term { sequence, index } => format!("{}_{{{}}}", sequence, index.latex()),
             Self::Add { terms } => {
+                // An index expression and integers are collected: n+1+1 is n+2.
+                let linear = |x: &Self| match x {
+                    Self::NatCast { value } => value.linear(),
+                    Self::Rational { value } if value.0.is_integer() => {
+                        value.0.numer().to_i64().map(|b| (0, b))
+                    }
+                    _ => None,
+                };
+                let parts: Vec<(i64, i64)> = terms.iter().filter_map(linear).collect();
+                let collected = parts.len() >= 2 && parts.iter().any(|(a, _)| *a != 0);
+                let (a, b) = parts.iter().fold((0, 0), |(a, b), (c, d)| (a + c, b + d));
+                let collected = collected && a >= 1;
+                let mut shown: Vec<String> = vec![];
+                let mut placed = false;
+                for x in terms {
+                    if collected && linear(x).is_some() {
+                        if !placed {
+                            shown.push(linear_latex(a, b));
+                            placed = true;
+                        }
+                    } else {
+                        shown.push(x.latex());
+                    }
+                }
                 let mut s = String::new();
-                for (i, x) in terms.iter().enumerate() {
-                    let value = x.latex();
+                for (i, value) in shown.into_iter().enumerate() {
                     if i > 0 && !value.starts_with('-') {
                         s.push('+');
                     }
@@ -565,7 +686,8 @@ impl Expr {
                 // A negative leading coefficient becomes the sign of the product:
                 // -3\,a_{n} rather than \left(-3\right)\,a_{n}.
                 let mut sign = "";
-                let mut rest: Vec<String> = vec![];
+                let mut coefficient = None;
+                let mut rest: Vec<&Self> = vec![];
                 for (i, x) in factors.iter().enumerate() {
                     if i == 0 && factors.len() > 1 {
                         if let Self::Rational { value } = x {
@@ -575,32 +697,48 @@ impl Expr {
                             } else {
                                 value.clone()
                             };
-                            if magnitude != Rational::integer(1) {
-                                rest.push(magnitude.latex());
-                            }
+                            coefficient = Some(magnitude);
                             continue;
                         }
                     }
-                    let s = x.latex();
-                    rest.push(
-                        if matches!(x, Self::Add { .. })
-                            || matches!(x, Self::NatCast { value } if value.precedence() == 3)
-                            || s.starts_with('-')
-                        {
-                            format!("\\left({s}\\right)")
-                        } else {
-                            s
-                        },
-                    );
+                    // A factor 1^{n-1} is 1 and is left out.
+                    if !x.is_displayed_one() {
+                        rest.push(x);
+                    }
                 }
-                let mut product = String::from(sign);
-                for (i, factor) in rest.iter().enumerate() {
-                    if i > 0 {
-                        product.push_str(if factor.starts_with(|c: char| c.is_ascii_digit()) {
-                            "\\cdot "
+                let coefficient = match (coefficient, rest.is_empty()) {
+                    (Some(c), false) if c.is_one() => None,
+                    (None, true) => Some(Rational::integer(1)),
+                    (c, _) => c,
+                };
+                // A single factor needs no parentheses: (n+1)\cdot 1^{n-1} is n+1.
+                let alone = sign.is_empty() && coefficient.is_none() && rest.len() == 1;
+                // (text, whether a thin space may precede it)
+                let rest: Vec<(String, bool)> = coefficient
+                    .map(|c| (c.latex(), true))
+                    .into_iter()
+                    .chain(rest.into_iter().map(|x| {
+                        let s = x.latex();
+                        if !alone && (x.is_displayed_sum() || s.starts_with('-')) {
+                            (format!("\\left({s}\\right)"), false)
                         } else {
-                            "\\,"
-                        });
+                            let bracketed =
+                                ["(", "\\{", "[", "\\left"].iter().any(|b| s.starts_with(b));
+                            // The index n follows a coefficient directly, as in 2n.
+                            let index = s.starts_with('n');
+                            (s, !bracketed && !index)
+                        }
+                    }))
+                    .collect();
+                let mut product = String::from(sign);
+                for (i, (factor, spaced)) in rest.iter().enumerate() {
+                    if i > 0 {
+                        // 2(n-1), 2n and (n+1)(n+2) as in print; 8\,a_{n} keeps a thin space.
+                        if factor.starts_with(|c: char| c.is_ascii_digit()) {
+                            product.push_str("\\cdot ");
+                        } else if *spaced {
+                            product.push_str("\\,");
+                        }
                     }
                     product.push_str(factor);
                 }
@@ -609,8 +747,21 @@ impl Expr {
             Self::Div {
                 numerator,
                 denominator,
-            } => format!("\\frac{{{}}}{{{}}}", numerator.latex(), denominator.latex()),
+            } => {
+                if denominator.is_displayed_one() {
+                    return numerator.latex();
+                }
+                format!("\\frac{{{}}}{{{}}}", numerator.latex(), denominator.latex())
+            }
             Self::Pow { base, exponent } => {
+                if base.is_displayed_one() {
+                    return "1".into();
+                }
+                // x^{1} is shown as x; a product or power around it decides
+                // whether parentheses are needed.
+                if matches!(exponent, NatExpr::Constant { value: 1 }) {
+                    return base.latex();
+                }
                 let s = base.latex();
                 let simple = match &**base {
                     Self::Rational { value } => value.0.denom().is_one() && !value.0.is_negative(),
@@ -623,10 +774,6 @@ impl Expr {
                 } else {
                     format!("\\left({s}\\right)")
                 };
-                // x^{1} is shown as x; the parentheses keep the base's scope.
-                if matches!(exponent, NatExpr::Constant { value: 1 }) {
-                    return b;
-                }
                 format!("{b}^{{{}}}", exponent.latex())
             }
             Self::Factorial { index } => format!("{}!", index.wrapped(0)),
@@ -645,7 +792,7 @@ impl Expr {
                 body,
             } => {
                 let summand = body.latex();
-                let summand = if matches!(**body, Self::Add { .. }) || summand.starts_with('-') {
+                let summand = if body.is_displayed_sum() || summand.starts_with('-') {
                     format!("\\left({summand}\\right)")
                 } else {
                     summand
@@ -821,6 +968,33 @@ impl Equation {
     }
 }
 
+/// Whether a + or - outside every group joins terms (not a leading sign).
+fn top_level_sum(tex: &str) -> bool {
+    let mut depth = 0i32;
+    for (i, c) in tex.char_indices() {
+        match c {
+            '{' | '(' | '[' => depth += 1,
+            '}' | ')' | ']' => depth -= 1,
+            '+' | '-' if depth == 0 && i > 0 => return true,
+            _ => {}
+        }
+    }
+    false
+}
+
+/// an+b with a ≥ 1, such as n, 2n or n-2.
+fn linear_latex(a: i64, b: i64) -> String {
+    let mut s = if a == 1 {
+        "n".to_string()
+    } else {
+        format!("{a}n")
+    };
+    if b != 0 {
+        s.push_str(&format!("{}{}", if b > 0 { "+" } else { "-" }, b.abs()));
+    }
+    s
+}
+
 /// Write a product by juxtaposition, separating adjacent numerals so that
 /// 3 and 4^{n} are not read as 34^{n}.
 fn juxtapose(left: &str, right: &str) -> String {
@@ -875,7 +1049,7 @@ mod tests {
             upper: NatExpr::n(),
             body: Box::new(Expr::add(vec![Expr::index(), Expr::integer(1)])),
         };
-        assert!(expr.latex().ends_with("\\left(n+1\\right)"));
+        assert!(expr.latex().ends_with("(n+1)"));
     }
     #[test]
     fn latex_omits_only_redundant_parentheses() {
@@ -923,7 +1097,7 @@ mod tests {
         };
         assert_eq!(
             Expr::pow(Expr::integer(-2), shifted.clone()).latex(),
-            "\\left(-2\\right)^{n-1}"
+            "(-2)^{n-1}"
         );
         assert_eq!(
             Expr::pow(Expr::rational(Rational::fraction(1, 2)), NatExpr::n()).latex(),
@@ -931,13 +1105,13 @@ mod tests {
         );
         assert_eq!(
             NatExpr::mul(NatExpr::constant(2), shifted.clone()).latex(),
-            "2\\left(n-1\\right)"
+            "2(n-1)"
         );
         let difference = NatExpr::Sub {
             left: Box::new(NatExpr::n()),
             right: Box::new(NatExpr::add(NatExpr::constant(1), doubled)),
         };
-        assert_eq!(difference.latex(), "n-\\left(1+2n\\right)");
+        assert_eq!(difference.latex(), "n-(2n+1)");
         let squared = NatExpr::Pow {
             base: Box::new(NatExpr::Pow {
                 base: Box::new(NatExpr::n()),
@@ -945,11 +1119,8 @@ mod tests {
             }),
             exponent: 3,
         };
-        assert_eq!(squared.latex(), "\\left(n^{2}\\right)^{3}");
-        assert_eq!(
-            Expr::Factorial { index: shifted }.latex(),
-            "\\left(n-1\\right)!"
-        );
+        assert_eq!(squared.latex(), "(n^{2})^{3}");
+        assert_eq!(Expr::Factorial { index: shifted }.latex(), "(n-1)!");
         assert_eq!(
             Expr::Factorial {
                 index: NatExpr::n()
@@ -957,10 +1128,72 @@ mod tests {
             .latex(),
             "n!"
         );
+        // x^{1} is x: parentheses only where it is a factor.
         let shifted_term = Expr::add(vec![a(0), Expr::integer(1)]);
+        let first_power = Expr::pow(shifted_term, NatExpr::constant(1));
+        assert_eq!(first_power.latex(), "a_{n}+1");
         assert_eq!(
-            Expr::pow(shifted_term, NatExpr::constant(1)).latex(),
-            "\\left(a_{n}+1\\right)"
+            Expr::mul(vec![Expr::integer(3), first_power]).latex(),
+            "3(a_{n}+1)"
+        );
+    }
+    #[test]
+    fn nested_brackets_change_shape_and_redundant_forms_are_left_out() {
+        let n1 = NatExpr::offset(-1);
+        let power = |base: i64| Expr::pow(Expr::integer(base), n1.clone());
+        // Brackets around brackets are braces: 3\{(-2)^{n-1}-1\}.
+        assert_eq!(
+            Expr::mul(vec![
+                Expr::integer(3),
+                Expr::sub(power(-2), Expr::integer(1)),
+            ])
+            .latex(),
+            "3\\{(-2)^{n-1}-1\\}"
+        );
+        // Sized brackets only around tall content.
+        assert_eq!(
+            Expr::mul(vec![
+                Expr::integer(3),
+                Expr::sub(
+                    Expr::pow(Expr::rational(Rational::fraction(1, 2)), n1.clone()),
+                    Expr::integer(1)
+                ),
+            ])
+            .latex(),
+            "3\\left\\{\\left(\\frac{1}{2}\\right)^{n-1}-1\\right\\}"
+        );
+        // 1^{n-1} is left out of a product, and a single factor needs no brackets.
+        let linear = Expr::add(vec![
+            Expr::mul(vec![Expr::integer(6), Expr::NatCast { value: n1.clone() }]),
+            Expr::integer(5),
+        ]);
+        assert_eq!(Expr::mul(vec![linear, power(1)]).latex(), "6(n-1)+5");
+        assert_eq!(Expr::mul(vec![Expr::integer(2), power(1)]).latex(), "2");
+        // Index sums are collected: n-1-1 is n-2 and (n+1)+1 is n+2.
+        let twice = NatExpr::Sub {
+            left: Box::new(n1.clone()),
+            right: Box::new(NatExpr::constant(1)),
+        };
+        assert_eq!(twice.latex(), "n-2");
+        let next = Expr::add(vec![
+            Expr::NatCast {
+                value: NatExpr::offset(1),
+            },
+            Expr::integer(1),
+        ]);
+        assert_eq!(Expr::div(Expr::integer(1), next).latex(), "\\frac{1}{n+2}");
+        assert_eq!(
+            NatExpr::add(
+                NatExpr::mul(NatExpr::constant(2), NatExpr::offset(1)),
+                NatExpr::constant(1)
+            )
+            .latex(),
+            "2n+3"
+        );
+        // A coefficient is written next to n: 2n, not 2\,n.
+        assert_eq!(
+            Expr::mul(vec![Expr::integer(2), Expr::index()]).latex(),
+            "2n"
         );
     }
 }
